@@ -4,7 +4,7 @@ Repositori ini berisi seluruh laporan tugas akhir mata kuliah **Aplikasi Kompute
 
 | | |
 |---|---|
-| **Nama** | Raisya |
+| **Nama** | Raisya Luthfiatunisa |
 | **NIM** | 25030630111 |
 | **GitHub** | [@raisyaluthfiatunisa](https://github.com/raisyaluthfiatunisa) |
 | **Perangkat lunak** | Euler Math Toolbox (EMT), XeLaTeX / Overleaf |
