@@ -1,0 +1,198 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[a4paper,left=3cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{graphicx,xcolor,listings,titlesec,enumitem,microtype}
+\definecolor{hijau}{HTML}{0B5D1E}\definecolor{kotak}{HTML}{EDF3EA}
+\setmainfont{Latin Modern Roman}\setmonofont{Latin Modern Mono}[Scale=0.9]
+\titleformat{\section}{\raggedleft\color{hijau}\Large\bfseries}{}{0pt}{}[{\color{hijau}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\raggedleft\color{hijau}\large\bfseries}{}{0pt}{}[{\color{hijau}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{2ex}{2ex}\titlespacing*{\subsection}{0pt}{2ex}{2ex}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{kotak},breaklines=true,breakatwhitespace=false,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=none,xleftmargin=0pt,aboveskip=6pt,belowskip=6pt}
+\lstdefinestyle{keluaran}{backgroundcolor=\color{white},xleftmargin=1.2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\color{hijau}
+\begin{document}
+\begin{center}{\color{hijau}\LARGE\bfseries Masalah Menggambar Kurva dan Plot 3D dengan EMT}\end{center}
+\section*{Contoh Penyelesaian Masalah Menggambar Kurva/Plot 3D}
+Bagian ini mengikuti pola contoh soal pada tugas (paraboloid, torus, implisit, heliks, benda putar), tetapi setiap soal diberi variasi dan ditambah beberapa grafik pembanding agar lebih mudah dipahami. Jalankan setiap blok perintah di EMT; gambar akan muncul di bawah perintah masing- masing.
+
+\subsection*{Soal 1: Kalkulus - Permukaan Fungsi Dua Variabel (Paraboloid) dengan Beberapa Tampilan}
+Soal/masalah:
+
+Gambarlah f(x, y) = x$^2$ + y$^2$ pada x, y $\in$ [-2, 2] dengan skema spektral dan garis kontur.
+
+Bandingkan dengan g(x, y) = x$^2$ + y$^2$/4 (elips) dan h(x, y) = -(x$^2$ + y$^2$) + 4 (paraboloid terbuka ke bawah).
+
+Grafik pertama memakai >spectral dan >contour dengan n=100 agar mulus. Grafik kedua dan ketiga memperlihatkan pengaruh koefisien dan tanda: pada g, kontur berupa elips (sumbu-y lebih panjang), dan pada h, permukaan terbuka ke bawah dengan puncak di (0,0,4). Keempat tampilan digabung dalam satu jendela memakai figure(2,2).
+
+\begin{lstlisting}
+>reset;
+>plot3d("x^2+y^2",r=2,n=100,>spectral,>contour,title="Paraboloid z = x^2 + y^2"):
+>figure(2,2); ...
+>figure(1); plot3d("x^2+y^2",r=2,>spectral,>contour,<frame,zoom=4); ...
+>figure(2); plot3d("x^2+y^2/4",r=2,>spectral,>contour,<frame,zoom=4); ...
+>figure(3); plot3d("-(x^2+y^2)+4",r=2,>spectral,>contour,<frame,zoom=4); ...
+>figure(4); plot3d("x^2+y^2",r=2,>hue,>cp,cpcolor=spectral,<frame,zoom=4); ...
+>figure(0):
+\end{lstlisting}
+\begin{center}\includegraphics[width=1.000\textwidth]{../Images/TugasAplikom7-8Raisya25030630111/img000.png}\end{center}
+Gambar 1. Pratinjau grafik 3D untuk Soal 1
+
+Penjelasan hasil: Grafik tunggal memperlihatkan paraboloid dengan titik terendah (0,0,0) dan z maksimum 8 di sudut (±2,±2). Pada jendela 2x2, grafik (1) adalah paraboloid biasa, (2) lebih
+
+landai pada arah-y karena koefisien 1/4, (3) terbuka ke bawah dengan puncak z = 4, dan (4) memakai bidang kontur spektral di bawah permukaan.
+
+\subsection*{Soal 2: Geometri - Torus Parametrik (Wireframe, Berarsir, dan Penampang)}
+Soal/masalah:
+
+x = (3 + cos u) cos v, y = (3 + cos u) sin v, z = sin u, u, v $\in$ [0, 2$\pi$]
+
+Gambarlah torus sebagai kawat, sebagai permukaan berarsir, dan sebagai torus terpotong (0 $\leq$ v $\leq$ 3$\pi$/2).
+
+Torus dengan jari-jari besar R=3 dan jari-jari tabung r=1 dibangun dari dua parameter: u (mengelilingi tabung) dan v (mengelilingi sumbu-z). Dengan membatasi v hanya sampai 3$\pi$/2, bagian dalam torus terlihat seperti donat yang digigit.
+
+\begin{lstlisting}
+>reset;
+>u=linspace(0,2pi,60); v=linspace(0,2pi,60)';
+>X=(3+cos(u))*cos(v); Y=(3+cos(u))*sin(v); Z=sin(u)+0*v;
+>plot3d(X,Y,Z,>wire,>hue,color=blue,scale=1.5,title="Torus kawat"):
+>plot3d(X,Y,Z,>hue,>spectral,scale=1.5,height=40°,title="Torus berarsir spektral"):
+>v2=linspace(0,3pi/2,60)';
+>X2=(3+cos(u))*cos(v2); Y2=(3+cos(u))*sin(v2); Z2=sin(u)+0*v2;
+>plot3d(X2,Y2,Z2,>hue,color=orange,scale=1.5,angle=-40°,height=45°,title="Torus terpotong"):
+\end{lstlisting}
+\begin{center}\includegraphics[width=1.000\textwidth]{../Images/TugasAplikom7-8Raisya25030630111/img001.png}\end{center}
+Gambar 2. Pratinjau grafik 3D untuk Soal 2
+
+Penjelasan hasil: Gambar pertama menampilkan jaring kawat torus. Gambar kedua memakai arsiran spektral sehingga perubahan ketinggian z (dari -1 sampai 1) terlihat dari perubahan warna. Gambar ketiga memperlihatkan potongan torus sehingga penampang lingkaran berjari-jari 1 tampak jelas di kedua ujungnya.
+
+\subsection*{Soal 3: Aljabar - Permukaan Kuadrik Implisit (Elipsoid, Hiperboloid, dan Kerucut)}
+Soal/masalah:
+
+Elipsoid: x$^2$ + y$^2$ + 4z$^2$ - 1 = 0
+
+Hiperboloid satu lembar: x$^2$ + y$^2$ - z$^2$ - 1 = 0
+
+Kerucut: x$^2$ + y$^2$ - z$^2$ = 0
+
+Permukaan kuadrik dapat digambar secara implisit sebagai himpunan nol f(x,y,z)=0. Opsi implicit=7 (1+2+4) menggambar irisan sejajar ketiga bidang koordinat sekaligus. Ketiga permukaan dibandingkan dalam satu jendela.
+
+\begin{lstlisting}
+>reset;
+>plot3d("x^2+y^2+4*z^2-1",r=1.5,implicit=7,zoom=3,title="Elipsoid implisit"):
+>figure(1,3); ...
+>figure(1); plot3d("x^2+y^2+4*z^2-1",r=1.5,implicit=3,<frame,zoom=4); ...
+>figure(2); plot3d("x^2+y^2-z^2-1",r=2,implicit=3,<frame,zoom=4); ...
+>figure(3); plot3d("x^2+y^2-z^2",r=2,implicit=3,<frame,zoom=4); ...
+>figure(0):
+\end{lstlisting}
+\begin{center}\includegraphics[width=1.000\textwidth]{../Images/TugasAplikom7-8Raisya25030630111/img002.png}\end{center}
+Gambar 3. Pratinjau grafik 3D untuk Soal 3
+
+Penjelasan hasil: Elipsoid berbentuk bola yang dipipihkan di arah-z (setengah sumbu 1, 1, dan 0,5). Hiperboloid satu lembar berbentuk "pinggang" dengan lingkaran terkecil berjari-jari 1 di z = 0. Kerucut ganda memiliki titik puncak di titik asal. Perhatikan bahwa penampang sejajar bidang z = k untuk ketiganya berupa lingkaran.
+
+\subsection*{Soal 4: Kalkulus Vektor - Kurva Ruang 3D (Heliks, Heliks Mengecil, dan Heliks Ganda)}
+Soal/masalah:
+
+Heliks: x = cos t, y = sin t, z = t/2$\pi$, t $\in$ [0, 6$\pi$]
+
+Heliks kerucut: x = (t/6$\pi$) cos t, y = (t/6$\pi$) sin t, z = t/2$\pi$
+
+Heliks ganda: (cos t, sin t, t/2$\pi$) dan (-cos t, -sin t, t/2$\pi$)
+
+Heliks adalah lintasan partikel yang berputar sambil naik dengan laju tetap. Setiap putaran penuh (2$\pi$) menaikkan z sebesar 1 satuan. Pada heliks kerucut, jari-jari membesar sebanding dengan t. Heliks ganda (seperti struktur DNA) digambar dengan dua kurva yang saling berlawanan fase memakai holding.
+
+\begin{lstlisting}
+>reset;
+>t=linspace(0,6pi,1000);
+>plot3d(cos(t),sin(t),t/(2pi),>wire,linewidth=3,wirecolor=blue,zoom=3,title="Heliks 3D"):
+>plot3d(t/(6pi)*cos(t),t/(6pi)*sin(t),t/(2pi),>wire,linewidth=3,wirecolor=red,zoom=3,title="Heliks
+\end{lstlisting}
+\begin{lstlisting}[style=keluaran]
+kerucut"):
+\end{lstlisting}
+\begin{lstlisting}
+>function dna () ...
+\end{lstlisting}
+\begin{lstlisting}[style=keluaran]
+  t=linspace(0,6pi,800);
+  plot3d(cos(t),sin(t),t/(2pi),>wire,linewidth=3,wirecolor=blue,<frame);
+  h=holding(1);
+  plot3d(-cos(t),-sin(t),t/(2pi),>wire,linewidth=3,wirecolor=red,<frame);
+  holding(h);
+endfunction
+\end{lstlisting}
+\begin{lstlisting}
+>framedplot("dna",[-1,1,-1,1,0,3],height=20°,angle=-30°,zoom=3):
+\end{lstlisting}
+\begin{center}\includegraphics[width=1.000\textwidth]{../Images/TugasAplikom7-8Raisya25030630111/img003.png}\end{center}
+Gambar 4. Pratinjau grafik 3D untuk Soal 4
+
+Penjelasan hasil: Heliks biru berputar tiga kali dan naik dari z = 0 sampai z = 3. Heliks kerucut mulai dari titik asal dan melebar ke atas seperti spiral pegas konis. Pada gambar ketiga, dua heliks (biru dan merah) berselang setengah putaran sehingga membentuk pola untai ganda.
+
+\subsection*{Soal 5: Terapan - Permukaan Benda Putar (Beberapa Kurva Diputar)}
+Soal/masalah:
+
+Kurva z = √x, 0 $\leq$ x $\leq$ 4 diputar mengelilingi sumbu-z dan sumbu-x.
+
+V$_x$ = $\pi$ $\int$$_0$$^4$ (√x)$^2$ dx = 8$\pi$, V\_z = 2$\pi$ $\int$$_0$$^4$ x√x dx = 128$\pi$/5
+
+Opsi rotate=2 memutar kurva mengelilingi sumbu-z sehingga terbentuk permukaan z = sqrt(r), sedangkan rotate=1 memutarnya mengelilingi sumbu-x menghasilkan mangkuk (paraboloid putar) sepanjang sumbu-x. Volume dihitung dengan metode cakram (sumbu-x) dan metode kulit tabung (sumbu-z), lalu diperiksa secara numerik.
+
+\begin{lstlisting}
+>reset;
+>plot3d("sqrt(x)",a=0,b=4,rotate=2,grid=10,title="Diputar mengelilingi sumbu-z"):
+>plot3d("sqrt(x)",a=0,b=4,rotate=1,grid=10,>hue,color=blue,title="Diputar mengelilingi sumbu-
+\end{lstlisting}
+\begin{lstlisting}[style=keluaran]
+x"):
+\end{lstlisting}
+\begin{lstlisting}
+>figure(1,3); ...
+>figure(1); plot3d("x^2+1",a=-1,b=1,rotate=1,grid=5,<frame,zoom=4); ...
+>figure(2); plot3d("sqrt(25-x^2)",a=0,b=5,rotate=1,<frame,zoom=4); ...
+>figure(3); plot3d("x*sin(x)",a=0,b=6pi,rotate=2,<frame,zoom=4); ...
+>figure(0):
+>pi*integrate("x",0,4)
+>2*pi*integrate("x*sqrt(x)",0,4)
+\end{lstlisting}
+\begin{center}\includegraphics[width=1.000\textwidth]{../Images/TugasAplikom7-8Raisya25030630111/img004.png}\end{center}
+Gambar 5. Pratinjau grafik 3D untuk Soal 5
+
+Penjelasan hasil: Rotasi sumbu-z menghasilkan "tutup" melengkung yang naik cepat dekat sumbu lalu melandai. Rotasi sumbu-x menghasilkan mangkuk sepanjang sumbu-x dengan jari-jari maksimum 2 di x = 4. Tiga grafik tambahan memperlihatkan benda putar lain: cincin pipih (x\textasciicircum{}2+1), belahan bola (sqrt(25-x\textasciicircum{}2)), dan riak melingkar (x sin x). Dua perintah terakhir menghitung V\_x = 8$\pi$ $\approx$ 25,1327 dan V\_z = 128$\pi$/5 $\approx$ 80,4248.
+
+\subsection*{Soal 6: Trigonometri - Permukaan Gelombang dan Pita Möbius (Grafik Tambahan)}
+Soal/masalah:
+
+z = sin x cos y, z = cos(√(x$^2$+y$^2$)) · e\textasciicircum{}(-r/6), dan pita Möbius.
+
+Hasil kali sinus-kosinus menghasilkan pola kotak-kotak, sedangkan gelombang radial teredam menyerupai riak air yang makin kecil menjauhi pusat. Pita Möbius adalah permukaan satu sisi
+
+yang dibangun dari dua parameter.
+
+\begin{lstlisting}
+>reset;
+>figure(1,3); ...
+>figure(1); plot3d("sin(x)*cos(y)",r=2*pi,n=60,>spectral,<frame,zoom=4); ...
+>figure(2); plot3d("cos(sqrt(x^2+y^2))*exp(-sqrt(x^2+y^2)/6)",r=3*pi,n=100,>spectral,
+\end{lstlisting}
+\begin{lstlisting}[style=keluaran]
+<frame,zoom=4); ...
+\end{lstlisting}
+\begin{lstlisting}
+>u=linspace(-1,1,10); v=linspace(0,2pi,60)'; ...
+>X=(3+u*cos(v/2))*cos(v); Y=(3+u*cos(v/2))*sin(v); Z=u*sin(v/2); ...
+>figure(3); plot3d(X,Y,Z,>hue,color=green,<frame,scale=2.3,zoom=4); ...
+>figure(0):
+\end{lstlisting}
+\begin{center}\includegraphics[width=1.000\textwidth]{../Images/TugasAplikom7-8Raisya25030630111/img005.png}\end{center}
+Gambar 6. Pratinjau grafik 3D untuk Soal 6
+
+Penjelasan hasil: Grafik (1) menunjukkan 4x4 puncak dan lembah. Grafik (2) menunjukkan riak berpusat di titik asal dengan amplitudo menurun karena faktor e\textasciicircum{}(-r/6). Grafik (3) adalah pita Möbius berarsir; menelusuri pita sekali putaran membawa kita ke sisi "sebaliknya", tanda bahwa
+
+permukaan ini hanya memiliki satu sisi.
+
+\begin{lstlisting}
+>
+\end{lstlisting}
+\end{document}
